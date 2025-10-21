@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Mapper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Campus Mapper</h1>
+<button onclick="openAdminLogin()">Admin Login</button>
+</header>
+
+<div class="container">
+<h2>Search Rooms / Labs</h2>
+<input type="text" id="search" placeholder="Enter room, department, or class">
+<button onclick="search()">Search</button>
+
+<div class="department-buttons">
+<button onclick="showDept('CSE')">CSE</button>
+<button onclick="showDept('CE')">CE</button>
+<button onclick="showDept('MECH')">MECH</button>
+<button onclick="showDept('EEE')">EEE</button>
+<button onclick="showDept('ECE')">ECE</button>
+</div>
+
+<div id="resultsSection" style="display:none;">
+<h3>Search Results</h3>
+<table id="resultsTable">
+<thead><tr><th>Name</th><th>Block</th><th>Floor</th><th>Class</th><th>Faculty</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+
+<!-- Admin Login -->
+<div id="adminModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeAdminLogin()">&times;</span>
+<h2>Admin Login</h2>
+<div id="loginMessage" style="color:red;"></div>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+</div>
+
+<!-- Admin Panel -->
+<div id="adminPanel" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeAdminPanel()">&times;</span>
+<h2>Admin Panel</h2>
+<div id="adminPanelContent">
+<div>
+<h3>Add Room / Lab</h3>
+<input type="text" id="room_name" placeholder="Room / Lab Name">
+<input type="text" id="block" placeholder="Block">
+<input type="text" id="floor" placeholder="Floor">
+<input type="text" id="department" placeholder="Department">
+<input type="text" id="class_name" placeholder="Class (optional)">
+<input type="text" id="faculty_name" placeholder="Faculty Name(s)">
+<select id="type">
+<option value="Room">Room</option>
+<option value="Lab">Lab</option>
+</select>
+<button onclick="addRoom()">Add Room / Lab</button>
+</div>
+
+<div>
+<h3>View All Rooms / Labs</h3>
+<table id="roomsTable">
+<thead><tr><th>ID</th><th>Name</th><th>Block</th><th>Floor</th><th>Dept</th><th>Class</th><th>Type</th><th>Faculty</th><th>Action</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
