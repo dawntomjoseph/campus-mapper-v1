@@ -1,0 +1,67 @@
+# .gitignore for dbms-mapper
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# SQLite databases
+*.db
+campus.db
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+*.egg
+
+# Test and coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Environment files / secrets
+.env
+.env.*
+instance/
+secrets.json
+
+# Backup files
+*.bak
+*~
+
+# Node modules (if you add node tooling later)
+node_modules/
+
+# Static analysis caches
+.mypy_cache/
+.pyre/
+
+# JetBrains
+*.iml
+
+# Misc
+pip-log.txt
+
+# Allow a README, scripts and important config files to be tracked
+# (no need to explicitly whitelist unless you add global ignore rules)
